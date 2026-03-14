@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sumit Tanwar — Fire & Safety Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #c0392b;
+      --red-dk: #96231a;
+      --cream:  #faf7f2;
+      --ink:    #1a1410;
+      --muted:  #7a6a5a;
+      --rule:   #e0d8cc;
+      --gold:   #b8860b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── PAGE WRAPPER ── */
+    .page {
+      max-width: 900px;
+      margin: 48px auto;
+      background: #fff;
+      box-shadow: 0 8px 60px rgba(0,0,0,.12);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: rise .7s ease forwards .1s;
+    }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 52px 60px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: var(--red);
+      opacity: .18;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 40%;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: .10;
+    }
+
+    .header-inner { position: relative; z-index: 1; }
+
+    .tag {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadein .5s ease forwards .5s;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      opacity: 0;
+      animation: fadein .5s ease forwards .65s;
+    }
+
+    .name-accent { color: var(--red); }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.65);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadein .5s ease forwards .8s;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      opacity: 0;
+      animation: fadein .5s ease forwards .95s;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .82rem;
+      color: rgba(255,255,255,.75);
+    }
+
+    .contact-item svg {
+      width: 14px; height: 14px;
+      fill: var(--red);
+      flex-shrink: 0;
+    }
+
+    @keyframes fadein { to { opacity: 1; } }
+
+    /* ── BODY LAYOUT ── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 0;
+    }
+
+    /* ── MAIN COLUMN ── */
+    .main {
+      padding: 48px 48px 48px 60px;
+      border-right: 1px solid var(--rule);
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      padding: 48px 36px;
+      background: var(--cream);
+    }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 40px; }
+    .section:last-child { margin-bottom: 0; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-item {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateX(-14px);
+    }
+
+    .exp-item.visible {
+      animation: slideIn .5s ease forwards;
+    }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+    .exp-item::after {
+      content: '';
+      position: absolute;
+      left: 3.5px; top: 18px;
+      width: 1px;
+      height: calc(100% + 8px);
+      background: var(--rule);
+    }
+    .exp-item:last-child::after { display: none; }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: .95rem;
+      line-height: 1.3;
+    }
+    .exp-company {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .exp-period {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--red-dk);
+      background: rgba(192,57,43,.08);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .exp-desc {
+      margin-top: 8px;
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-item {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .edu-degree {
+      font-weight: 600;
+      font-size: .92rem;
+      line-height: 1.3;
+    }
+    .edu-institution {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .edu-year {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 4px;
+      letter-spacing: .05em;
+    }
+
+    /* ── SKILLS ── */
+    .skill-group { margin-bottom: 22px; }
+    .skill-group-title {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .skill-chip {
+      font-size: .75rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 4px;
+      background: #fff;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      transition: background .2s, border-color .2s, color .2s;
+      cursor: default;
+    }
+    .skill-chip:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    /* ── BAR SKILL ── */
+    .bar-skill { margin-bottom: 14px; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .78rem;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 4px;
+      background: var(--rule);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      border-radius: 4px;
+      width: 0;
+      transition: width 1s ease;
+    }
+
+    /* ── PERSONAL ── */
+    .personal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+    }
+    .personal-item {}
+    .personal-label {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .personal-value {
+      font-size: .85rem;
+      font-weight: 500;
+      margin-top: 2px;
+      color: var(--ink);
+    }
+
+    /* ── STRENGTH ── */
+    .strength-list { list-style: none; }
+    .strength-list li {
+      font-size: .82rem;
+      color: var(--muted);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+    .strength-list li:last-child { border-bottom: none; }
+    .strength-list li::before {
+      content: '▸';
+      color: var(--red);
+      flex-shrink: 0;
+      font-size: .7rem;
+      margin-top: 3px;
+    }
+
+    /* ── HOBBY PILLS ── */
+    .hobby-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hobby-pill {
+      font-size: .78rem;
+      padding: 5px 14px;
+      border-radius: 30px;
+      background: #fff;
+      border: 1.5px solid var(--rule);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── DECLARATION ── */
+    .declaration {
+      margin-top: 40px;
+      padding: 20px 24px;
+      background: var(--cream);
+      border-left: 3px solid var(--red);
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ── PRINT / RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .page { margin: 0; box-shadow: none; }
+      header { padding: 36px 28px 32px; }
+      .body { grid-template-columns: 1fr; }
+      .main { padding: 36px 28px; border-right: none; border-bottom: 1px solid var(--rule); }
+      .sidebar { padding: 36px 28px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { margin: 0; box-shadow: none; max-width: 100%; }
+      .exp-item { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <div class="header-inner">
+      <span class="tag">Fire &amp; Safety Professional</span>
+      <h1>Sumit <span class="name-accent">Tanwar</span></h1>
+      <p class="subtitle">Fire Safety Officer &nbsp;·&nbsp; 6+ Years Experience</p>
+
+      <div class="contact-bar">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.58.57 1 1 0 011 1v3.5a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01z"/></svg>
+          +91 96808 91136
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg>
+          Sumittanwar14699@gmail.com
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5z"/></svg>
+          Harsuli, Kotkasim, Alwar, Rajasthan — 301403
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ BODY ══ -->
+  <div class="body">
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+
+      <!-- Work Experience -->
+      <section class="section">
+        <div class="section-label">Work Experience</div>
+
+        <div class="exp-item">
+          <div class="exp-role">Fire &amp; Safety Officer</div>
+          <div class="exp-company">JMD Garden, Gurugram</div>
+          <span class="exp-period">Feb 2024 — Present</span>
+          <p class="exp-desc">Currently serving as on-site Fire &amp; Safety Officer, overseeing fire prevention protocols, emergency response drills, and safety compliance for a large residential complex.</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-role">Fire &amp; Safety Officer</div>
+          <div class="exp-company">M2K Country Heights, Dharuhera</div>
+          <span class="exp-period">Nov 2021 — Feb 2024 · 2 yrs 3 mos</span>
+          <p class="exp-desc">Managed fire safety systems and emergency procedures for a premium residential project. Conducted regular equipment inspections, staff safety training, and mock drills.</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-role">Fire &amp; Safety Officer</div>
+          <div class="exp-company">Uniworld Garden 2, Gurugram</div>
+          <span class="exp-period">Nov 2018 — Oct 2021 · 2 yrs 11 mos</span>
+          <p class="exp-desc">Responsible for monitoring and maintaining fire safety equipment, coordinating with building management, and ensuring compliance with fire safety regulations.</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-role">Fire Safety Trainee</div>
+          <div class="exp-company">RIICO Fire Station, Neemrana</div>
+          <span class="exp-period">Jul 2018 — Oct 2018 · 3 mos</span>
+          <p class="exp-desc">Completed hands-on operational training in fire suppression, first-aid response, and hazard identification at an industrial fire station.</p>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section">
+        <div class="section-label">Education</div>
+
+        <div class="edu-item">
+          <div class="edu-degree">Diploma in Fire &amp; Safety Engineering</div>
+          <div class="edu-institution">National Fire &amp; Safety Engineering College, Nagpur</div>
+          <div class="edu-year">2017</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-degree">Bachelor of Arts</div>
+          <div class="edu-institution">Matsya University, Alwar</div>
+          <div class="edu-year">2020</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-degree">Senior Secondary (12th)</div>
+          <div class="edu-institution">Board of Secondary Education, Ajmer, Rajasthan</div>
+          <div class="edu-year">2016</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-degree">Secondary (10th)</div>
+          <div class="edu-institution">Board of Secondary Education, Ajmer, Rajasthan</div>
+          <div class="edu-year">2014</div>
+        </div>
+      </section>
+
+      <!-- Declaration -->
+      <div class="declaration">
+        I hereby declare that all the information furnished above is true, complete, and correct to the best of my knowledge and belief.
+        <br/><br/>— <strong>Sumit Tanwar</strong>
+      </div>
+
+    </main>
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+
+      <!-- Core Competencies -->
+      <section class="section">
+        <div class="section-label">Expertise</div>
+
+        <div class="bar-skill">
+          <div class="bar-label"><span>Fire Prevention</span><span>95%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="95"></div></div>
+        </div>
+        <div class="bar-skill">
+          <div class="bar-label"><span>Emergency Response</span><span>90%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="bar-skill">
+          <div class="bar-label"><span>Safety Compliance</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="bar-skill">
+          <div class="bar-label"><span>Equipment Inspection</span><span>92%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="92"></div></div>
+        </div>
+        <div class="bar-skill">
+          <div class="bar-label"><span>Safety Training</span><span>85%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="section">
+        <div class="section-label">Technical Skills</div>
+        <div class="skill-group">
+          <div class="skill-group-title">Fire Systems</div>
+          <div class="skill-list">
+            <span class="skill-chip">Fire Suppression</span>
+            <span class="skill-chip">Sprinkler Systems</span>
+            <span class="skill-chip">Fire Alarm Systems</span>
+            <span class="skill-chip">Hydrant Systems</span>
+            <span class="skill-chip">Fire Extinguisher</span>
+          </div>
+        </div>
+        <div class="skill-group" style="margin-top:14px;">
+          <div class="skill-group-title">Computer Skills</div>
+          <div class="skill-list">
+            <span class="skill-chip">MS Word</span>
+            <span class="skill-chip">MS Excel</span>
+            <span class="skill-chip">PowerPoint</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Languages -->
+      <section class="section">
+        <div class="section-label">Languages</div>
+        <div class="skill-list">
+          <span class="skill-chip">Hindi</span>
+          <span class="skill-chip">English</span>
+        </div>
+      </section>
+
+      <!-- Personal Details -->
+      <section class="section">
+        <div class="section-label">Personal</div>
+        <div class="personal-grid">
+          <div class="personal-item">
+            <div class="personal-label">Date of Birth</div>
+            <div class="personal-value">14 Jun 1999</div>
+          </div>
+          <div class="personal-item">
+            <div class="personal-label">Gender</div>
+            <div class="personal-value">Male</div>
+          </div>
+          <div class="personal-item">
+            <div class="personal-label">Nationality</div>
+            <div class="personal-value">Indian</div>
+          </div>
+          <div class="personal-item">
+            <div class="personal-label">Marital Status</div>
+            <div class="personal-value">Unmarried</div>
+          </div>
+          <div class="personal-item" style="grid-column:1/-1;">
+            <div class="personal-label">Father's Name</div>
+            <div class="personal-value">Sh. Rajendra Kumar</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Strengths -->
+      <section class="section">
+        <div class="section-label">Strengths</div>
+        <ul class="strength-list">
+          <li>Hardworking with high self-confidence</li>
+          <li>Strong team player and punctual</li>
+          <li>Clear, optimistic &amp; positive attitude</li>
+        </ul>
+      </section>
+
+      <!-- Hobbies -->
+      <section class="section">
+        <div class="section-label">Hobbies</div>
+        <div class="hobby-list">
+          <span class="hobby-pill">📚 Reading</span>
+          <span class="hobby-pill">🎵 Music</span>
+          <span class="hobby-pill">⚽ Sports</span>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+</div>
+
+<script>
+  // Animate skill bars when in view
+  const fills = document.querySelectorAll('.bar-fill');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const w = el.dataset.width;
+        el.style.width = w + '%';
+        obs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(f => obs.observe(f));
+
+  // Animate experience items
+  const items = document.querySelectorAll('.exp-item');
+  const obs2 = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+        obs2.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  items.forEach(it => obs2.observe(it));
+</script>
+
+</body>
+</html>
